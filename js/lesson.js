@@ -44,3 +44,48 @@ if (contents.length > 0 && buttons.length > 0) {
     showTab((activeIndex + 1) % buttons.length);
   }, 3000);
 }
+
+const prevBtn = document.querySelector('#btn-prev');
+const nextBtn = document.querySelector('#btn-next');
+const card = document.querySelector('.card');
+
+let todos = [];
+let currentIndex = 0;
+
+const getTodos = async () => {
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/todos');
+    todos = await response.json();
+    showTodo();
+  } catch (error) {
+    console.log(' Ошибка:', error);
+  }
+};
+
+function showTodo() {
+  card.innerHTML = '';
+  const todo = todos[currentIndex];
+  Object.entries(todo).forEach(([key, value]) => {
+    const p = document.createElement('p');
+    p.textContent = `${key}: ${value}`;
+    card.append(p);
+  });
+}
+
+prevBtn.onclick = () => {
+  currentIndex--;
+  if (currentIndex < 0) {
+    currentIndex = todos.length - 1;
+  }
+  showTodo();
+};
+
+nextBtn.onclick = () => {
+  currentIndex++;
+  if (currentIndex >= todos.length) {
+    currentIndex = 0;
+  }
+  showTodo();
+};
+
+getTodos();

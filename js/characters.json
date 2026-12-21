@@ -1,0 +1,20 @@
+[
+  {
+    "name": "Джон Сноу",
+    "actor": "Кит Харингтон",
+    "description": "Наследник Севера и один из главных героев сериала.",
+    "person_photo": "https://img04.rl0.ru/afisha/e1200x1200i/daily.afisha.ru/uploads/images/b/2c/b2cca2f09ade4bd799b340cbcd40efce.jpg"
+  },
+  {
+    "name": "Дейенерис Таргариен",
+    "actor": "Эмилия Кларк",
+    "description": "Мать драконов и наследница дома Таргариенов.",
+    "person_photo": "https://prosto-poster.ru/img-wiki/wmc-got-b698d599b/webp/1500/wmc-got-b698d599b_1.webp"
+  },
+  {
+    "name": "Тирион Ланнистер",
+    "actor": "Питер Динклэйдж",
+    "description": "Умный и хитрый представитель дома Ланнистеров.",
+    "person_photo": "https://prosto-poster.ru/img-wiki/wmc-got-b642d486c/webp/1500/wmc-got-b642d486c_1.webp"
+  }
+]

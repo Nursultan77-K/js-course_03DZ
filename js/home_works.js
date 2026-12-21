@@ -207,3 +207,50 @@ const runAll = async () => {
   await task3();
 };
 runAll();
+
+const charactersList = document.querySelector('.characters-list');
+
+const getCharacters = async () => {
+  try {
+    const response = await fetch('../js/characters.json');
+    const data = await response.json();
+    data.forEach((person) => {
+      const card = document.createElement('div');
+      card.classList.add('character-card');
+      const photo = document.createElement('div');
+      photo.classList.add('character-photo');
+
+      const img = document.createElement('img');
+      img.src = person.person_photo;
+      img.alt = person.name;
+
+      const name = document.createElement('h3');
+      name.textContent = person.name;
+
+      const actor = document.createElement('h4');
+      actor.textContent = person.actor;
+      actor.style.color = 'green';
+
+      const description = document.createElement('p');
+      description.textContent = person.description;
+      description.style.color = 'gray';
+
+      photo.append(img);
+
+      card.append(photo, name, actor, description);
+      charactersList.append(card);
+    });
+  } catch (error) {
+    console.log(error);
+  }
+};
+getCharacters();
+
+fetch('../js/bio.json')
+  .then((response) => response.json())
+  .then((data) => {
+    console.log(data);
+  })
+  .catch((error) => {
+    console.log('Ошибка:', error);
+  });

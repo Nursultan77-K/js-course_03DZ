@@ -1,0 +1,9 @@
+{
+  "name": "Nursultan",
+  "surname": "Kojoshov",
+  "age": 19,
+  "city": "Bishkek",
+  "country": "Kyrgyzstan",
+  "profession": "Fullstack",
+  "hobby": ["Football", "IT", "Video Game"]
+}
