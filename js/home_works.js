@@ -1,4 +1,4 @@
-// Задание 1.1
+// // Задание 1.1
 const gmailInput = document.querySelector('#gmail_input');
 const gmailBtn = document.querySelector('#gmail_button');
 const gmailResult = document.querySelector('#gmail_result');
@@ -15,7 +15,7 @@ gmailBtn.addEventListener('click', () => {
   }
 });
 
-// Задание 1.2
+// // Задание 1.2
 
 const square = document.querySelector('.child_block');
 
@@ -31,7 +31,7 @@ const moveSquare = () => {
   }
 };
 
-//Домашнее Задание 2
+// //Домашнее Задание 2
 let x = 450;
 let y = 0;
 let direction = 0;
@@ -91,7 +91,7 @@ reset.addEventListener('click', () => {
   timer.textContent = count;
 });
 
-// Домашнее задание 3
+// // Домашнее задание 3
 
 const delay = (value, ms, shouldFail = false) => {
   return new Promise((resolve, reject) => {
@@ -124,7 +124,7 @@ const task1 = () => {
     });
 };
 
-//  Переписанная задача 1 через async/await
+// //  Переписанная задача 1 через async/await
 const task2PartA = async () => {
   try {
     const res1 = await delay(1, 500);
@@ -143,7 +143,7 @@ const task2PartA = async () => {
 };
 task2PartA();
 
-//  Последовательная обработка массива с индивидуальным try/catch
+// //  Последовательная обработка массива с индивидуальным try/catch
 const task2PartB = async () => {
   const items = [10, 20, 30, 40];
   const results = [];
@@ -162,7 +162,7 @@ const task2PartB = async () => {
 };
 task2PartB();
 
-// Параллельные методы Promise
+// // Параллельные методы Promise
 const task3 = async () => {
   const tasks = [
     delay('Задача 1', 300),
@@ -171,7 +171,7 @@ const task3 = async () => {
     delay('Задача 4', 900),
   ];
 
-  // Promise.all
+//   // Promise.all
   try {
     const resAll = await Promise.all(tasks);
     console.log('Promise.all:', resAll);
@@ -179,7 +179,7 @@ const task3 = async () => {
     console.error('Promise.all ошибка:', error.message);
   }
 
-  // Promise.allSettled
+//   // Promise.allSettled
   const settled = await Promise.allSettled(tasks);
   const succeeded = settled
     .filter((r) => r.status === 'fulfilled')
@@ -190,7 +190,7 @@ const task3 = async () => {
   console.log('Succeeded:', succeeded);
   console.log('Failed:', failed);
 
-  // Promise.race
+//   // Promise.race
   try {
     const raceWinner = await Promise.race([
       delay('Полезный результат', 2000),
@@ -254,3 +254,65 @@ fetch('../js/bio.json')
   .catch((error) => {
     console.log('Ошибка:', error);
   });
+
+// Домашнее Задание №5
+const form = document.querySelector('#homeworkForm');
+const checkbox = document.querySelector('#agree');
+
+form.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  if (!checkbox.checked) {
+    alert('Подтвердите согласие!');
+    return;
+  }
+
+  const formData = new FormData(form);
+
+  const userData = {
+    name: formData.get('name'),
+    email: formData.get('email'),
+    password: formData.get('password'),
+    age: formData.get('age'),
+    gender: formData.get('gender'),
+  };
+
+  try {
+    const response = await fetch('https://jsonplaceholder.typicode.com/posts', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(userData),
+    });
+
+    if (!response.ok) {
+      throw new Error('Ошибка JSON-запроса!');
+    }
+
+    const data = await response.json();
+
+    console.log('JSON:', data);
+
+    const response2 = await fetch(
+      'https://jsonplaceholder.typicode.com/posts',
+      {
+        method: 'POST',
+        body: new FormData(form),
+      },
+    );
+
+    if (!response2.ok) {
+      throw new Error('Ошибка FormData-запроса!');
+    }
+
+    const data2 = await response2.json();
+
+    console.log('FormData:', data2);
+
+    alert('Данные успешно отправлены!');
+  } catch (error) {
+    console.log('Произошла ошибка:', error);
+    alert('Не удалось отправить данные!');
+  }
+});
